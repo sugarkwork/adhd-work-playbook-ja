@@ -111,7 +111,7 @@ try {
     foreach ($item in $items) {
         $sourcePath = Join-Path $sourceRoot $item.file
         $fragmentPath = Join-Path $temporaryRoot ("$($item.slug).html")
-        & pandoc --from=gfm --to=html5 --wrap=none --syntax-highlighting=none --output=$fragmentPath $sourcePath
+        & pandoc --from=gfm --to=html5 --wrap=none --output=$fragmentPath $sourcePath
         if ($LASTEXITCODE -ne 0) {
             throw "Pandoc failed for $($item.file)."
         }
